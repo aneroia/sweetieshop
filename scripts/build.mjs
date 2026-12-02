@@ -1,5 +1,6 @@
 import { cp, mkdir, writeFile, readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { products } from "../data.js";
 for (const product of products)
   for (const asset of [
@@ -39,6 +40,26 @@ for (const match of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)) {
 }
 if (!html.includes("./app.js") || assets.length < 16)
   throw new Error("Incomplete build");
+// Change every entry and module URL together when application code changes.
+// GitHub Pages and browsers may otherwise reuse a previous release's files.
+const codeFiles = ["styles.css", "data.js", "store.js", "app.js"];
+const code = await Promise.all(
+  codeFiles.map((file) => readFile(path.join(output, file), "utf8")),
+);
+const version = createHash("sha256")
+  .update(JSON.stringify(code))
+  .digest("hex")
+  .slice(0, 12);
+function versionUrls(source) {
+  return source.replace(
+    /\.\/(styles\.css|app\.js|data\.js|store\.js)(?=["'])/g,
+    `./$1?v=${version}`,
+  );
+}
+await writeFile(path.join(output, "index.html"), versionUrls(html));
+for (let index = 0; index < codeFiles.length; index++) {
+  await writeFile(path.join(output, codeFiles[index]), versionUrls(code[index]));
+}
 console.log(
   `Built static site: ${path.resolve("dist")} (${assets.length} image assets).`,
 );
