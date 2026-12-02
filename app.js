@@ -304,13 +304,15 @@ $("#copy-order").addEventListener("click", async () => {
     notify("Выделили заказ. Скопируйте текст вручную.");
   }
 });
+let catalogProducts = [];
 function renderCatalog(filter = "all") {
   const grid = $("#product-grid");
   grid.replaceChildren();
-  for (const p of products.filter(
+  catalogProducts = products.filter(
     (p) =>
       p.category !== "cookies" && (filter === "all" || p.category === filter),
-  )) {
+  );
+  for (const p of catalogProducts) {
     const card = document.createElement("article");
     card.className = "product-card";
     const image = `<button type="button" class="product-image ${p.category === "cookies" ? "" : "dessert-photo"} ${p.cutaway ? "has-cutaway" : ""}" aria-label="Подробнее: ${p.name}" aria-haspopup="dialog"><img class="dessert-whole" src="${p.image}" alt="${p.name}" loading="lazy" width="800" height="800">${p.cutaway ? `<img class="dessert-cutaway" src="${p.cutaway}" alt="" loading="lazy" width="800" height="800">` : ""}</button>`;
@@ -326,10 +328,11 @@ function renderCatalog(filter = "all") {
   }
 }
 const dessertDialog = $("#dessert-dialog");
-let dessertProduct, dessertTrigger, changeDessertPhoto;
+let dessertProduct, dessertTrigger;
 function openDessert(product) {
+  const alreadyOpen = dessertDialog.open;
   dessertProduct = product;
-  dessertTrigger = document.activeElement;
+  if (!alreadyOpen) dessertTrigger = document.activeElement;
   $("#dessert-dialog-title").textContent = product.name;
   $("#dessert-dialog-description").textContent = product.description;
   $("#dessert-dialog-price").textContent = money(product.price);
@@ -359,7 +362,6 @@ function openDessert(product) {
       button.setAttribute("aria-pressed", String(i === photoIndex)),
     );
   }
-  changeDessertPhoto = (direction) => showPhoto(photoIndex + direction);
   photos.forEach((photo, index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -370,24 +372,27 @@ function openDessert(product) {
   });
   thumbnails.hidden = photos.length < 2;
   $$(".dessert-photo-arrow").forEach(
-    (button) => (button.hidden = photos.length < 2),
+    (button) => (button.hidden = catalogProducts.length < 2),
   );
   $$(".dessert-composition details").forEach(
     (details, index) => (details.open = index === 0),
   );
   showPhoto(0);
-  dessertDialog.showModal();
+  if (!alreadyOpen) dessertDialog.showModal();
   dessertDialog.scrollTop = 0;
   $(".dessert-dialog-info").scrollTop = 0;
   document.body.style.overflow = "hidden";
-  $(".dessert-close").focus({ preventScroll: true });
+  if (!alreadyOpen) $(".dessert-close").focus({ preventScroll: true });
+}
+function navigateDessert(direction) {
+  const index = catalogProducts.findIndex((p) => p.id === dessertProduct?.id);
+  if (index < 0) return;
+  openDessert(catalogProducts[wrap(index + direction, catalogProducts.length)]);
 }
 $(".dessert-photo-previous").addEventListener("click", () =>
-  changeDessertPhoto?.(-1),
+  navigateDessert(-1),
 );
-$(".dessert-photo-next").addEventListener("click", () =>
-  changeDessertPhoto?.(1),
-);
+$(".dessert-photo-next").addEventListener("click", () => navigateDessert(1));
 $(".dessert-close").addEventListener("click", () => dessertDialog.close());
 dessertDialog.addEventListener("close", () => {
   document.body.style.overflow = "";
