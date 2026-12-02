@@ -607,6 +607,21 @@ h2 {
 .flavor-copy {
   min-height: 217px;
 }
+.flavor-copy > h2,
+.flavor-copy > p {
+  display: grid;
+}
+.flavor-copy > h2 > span,
+.flavor-copy > p > span {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+}
+.flavor-text-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
 .flavor-copy h2 {
   font-size: clamp(38px, 4.1vw, 64px);
   letter-spacing: -0.045em;

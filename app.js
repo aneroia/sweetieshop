@@ -35,6 +35,26 @@ let turns = 0,
 const orbit = $("#orbit"),
   cart = $("#cart");
 const mobileWheel = matchMedia("(max-width: 1023px)");
+// Stack invisible alternatives in the same grid cell to reserve the tallest
+// text at the current width and font size, including after fonts load or zoom.
+function prepareFlavorText(selector, field) {
+  const element = $(selector);
+  const current = document.createElement("span");
+  element.replaceChildren(current);
+  for (const cookie of cookies) {
+    const sizer = document.createElement("span");
+    sizer.className = "flavor-text-sizer";
+    sizer.setAttribute("aria-hidden", "true");
+    sizer.textContent = cookie[field];
+    element.append(sizer);
+  }
+  return current;
+}
+const flavorTitle = prepareFlavorText("#cookie-title", "name");
+const flavorDescription = prepareFlavorText(
+  "#cookie-description",
+  "description",
+);
 $("#collection-period").textContent = period();
 $$("[data-bundle-summary]").forEach(
   (element) =>
@@ -99,8 +119,8 @@ function select(step, instant = false) {
     slot.setAttribute("aria-pressed", String(i === selected));
   });
   const p = cookies[selected];
-  $("#cookie-title").textContent = p.name;
-  $("#cookie-description").textContent = p.description;
+  flavorTitle.textContent = p.name;
+  flavorDescription.textContent = p.description;
   $("#cookie-price").textContent = money(p.price);
   $("#ingredients-text").textContent = p.ingredients;
   $("#allergens-text").textContent = `Аллергены: ${p.allergens}`;
