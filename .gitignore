@@ -1,0 +1,30 @@
+# Dependencies, generated builds and local image tooling
+node_modules/
+/.cache/
+/dist/
+/coverage/
+
+# Local design history and source images; final website images live in assets/
+/design/
+*.zip
+*.log
+*.tmp
+/.tmp/
+/tmp/
+
+# Credentials and local agent/editor settings
+.env
+.env.*
+!.env.example
+/.codex/
+/.agents/
+/.aws/
+/.vscode/
+/.idea/
+*.pem
+*.key
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <meta
+      name="description"
+      content="Sweetie — печенье с начинкой и другие десерты. Коллекция из шести вкусов, которая меняется каждую неделю."
+    />
+    <title>sweetie — печенье и десерты</title>
+    <link rel="icon" type="image/webp" href="./assets/favicon.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/raspberry-white-chocolate-whole.webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/raspberry-white-chocolate-bitten.webp"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/hero-dessert-table.webp"
+      fetchpriority="high"
+    />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Sweetie, на главную"
+        ><img src="./assets/logo.webp" alt="sweetie" width="1260" height="455"
+      /></a>
+      <button class="cart-trigger" aria-haspopup="dialog">
+        <img
+          class="basket-icon"
+          src="./assets/shopping-basket.svg"
+          alt=""
+          width="25"
+          height="25"
+        /><span class="cart-label">Корзина</span><span id="cart-count">0</span>
+      </button>
+    </header>
+    <main id="main">
+      <section
+        id="home"
+        class="hero hero-photographic"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-copy">
+          <p class="eyebrow">Печенье и другие десерты</p>
+          <h1 id="hero-title">Десерт под любое<br />настроение</h1>
+        </div>
+        <img
+          class="hero-scene"
+          src="./assets/hero-dessert-table.webp"
+          alt="Печенье с малиной, фисташковое и шоколадное печенье на керамической тарелке, малиновый мини-торт и фисташковое пирожное"
+          width="2000"
+          height="1000"
+          fetchpriority="high"
+        />
+        <div class="hero-details">
+          <p class="hero-weekly-note">Новая неделя — новый набор печенья</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#cookies">Выбрать печенье</a>
+          </div>
+          <p class="hero-bundle-note">Наборы из 4 и 6 — со скидкой</p>
+          <a class="text-link hero-secondary" href="#desserts">Все десерты</a>
+        </div>
+      </section>
+      <section
+        id="cookies"
+        class="cookie-section"
+        aria-labelledby="cookie-title"
+      >
+        <div class="cookie-layout">
+          <div
+            class="wheel-stage"
+            tabindex="0"
+            role="region"
+            aria-roledescription="карусель"
+            aria-label="Шесть вкусов печенья"
+          >
+            <div class="orbit" id="orbit"></div>
+            <div class="wheel-controls" aria-label="Переключение вкусов">
+              <button
+                type="button"
+                class="round-button previous"
+                aria-label="Предыдущий вкус"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle class="wheel-button-ring" cx="24" cy="24" r="23" />
+                  <path d="m18 27 6-6 6 6" />
+                </svg>
+              </button>
+              <span id="flavor-counter" data-flavor-counter>01 / 06</span>
+              <button
+                type="button"
+                class="round-button next"
+                aria-label="Следующий вкус"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle class="wheel-button-ring" cx="24" cy="24" r="23" />
+                  <path d="m18 21 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="mobile-wheel-controls" aria-label="Переключение вкусов">
+              <button
+                class="round-button previous"
+                aria-label="Предыдущий вкус"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle class="wheel-button-ring" cx="24" cy="24" r="23" />
+                  <path d="m27 18-6 6 6 6" />
+                </svg>
+              </button>
+              <span data-flavor-counter>01 / 06</span>
+              <button class="round-button next" aria-label="Следующий вкус">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle class="wheel-button-ring" cx="24" cy="24" r="23" />
+                  <path d="m21 18 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="cookie-info">
+            <div class="collection-label">
+              <p class="eyebrow">Печенье недели</p>
+              <p id="collection-period"></p>
+            </div>
+            <div class="flavor-copy" aria-live="polite" aria-atomic="true">
+              <h2 id="cookie-title"></h2>
+              <p id="cookie-description"></p>
+            </div>
+            <button class="bite-toggle" type="button" aria-pressed="false">
+              Показать начинку <span aria-hidden="true">↗</span>
+            </button>
+            <div class="cookie-price">
+              <span id="cookie-price"></span><span>110 г</span>
+            </div>
+            <button class="button primary add-cookie">
+              Добавить в корзину <span aria-hidden="true">+</span>
+            </button>
+            <p class="box-progress" id="box-progress"></p>
+            <details class="ingredients">
+              <summary>
+                Состав и аллергены <span aria-hidden="true">+</span>
+              </summary>
+              <p id="ingredients-text"></p>
+              <p id="allergens-text"></p>
+              <small
+                >Возможны следы других орехов. Состав указан для
+                демонстрационного меню.</small
+              >
+            </details>
+          </div>
+        </div>
+        <a class="text-link all-desserts" href="#desserts"
+          >Все наши десерты <span aria-hidden="true">↓</span></a
+        >
+      </section>
+      <section id="desserts" class="desserts" aria-labelledby="desserts-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Витрина</p>
+            <h2 id="desserts-title">Все десерты</h2>
+          </div>
+          <p>К печенью можно добавить<br />что-нибудь ещё.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Категория десертов">
+          <button data-filter="all" aria-pressed="true">Все</button
+          ><button data-filter="cakes" aria-pressed="false">Торты</button
+          ><button data-filter="pastries" aria-pressed="false">Пирожные</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#" aria-label="Sweetie, наверх"
+        ><img
+          src="./assets/logo.webp"
+          alt="sweetie"
+          width="1260"
+          height="455"
+          loading="lazy"
+      /></a>
+      <p>Печенье и другие десерты</p>
+      <small>© sweetie, 2026 · Вымышленный магазин</small
+      ><a class="text-link" href="#">Наверх ↑</a>
+    </footer>
+    <div class="status" role="status" aria-live="polite" id="status"></div>
+    <dialog id="dessert-dialog" aria-labelledby="dessert-dialog-title">
+      <button
+        type="button"
+        class="dessert-close icon-button"
+        aria-label="Закрыть карточку десерта"
+      >
+        ×
+      </button>
+      <div class="dessert-dialog-layout">
+        <div
+          class="dessert-gallery"
+          role="group"
+          aria-label="Фотографии десерта"
+        >
+          <div class="dessert-gallery-photo">
+            <img id="dessert-dialog-image" alt="" width="800" height="800" />
+            <button
+              type="button"
+              class="dessert-photo-arrow dessert-photo-previous"
+              aria-label="Предыдущее фото"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="dessert-photo-arrow dessert-photo-next"
+              aria-label="Следующее фото"
+            >
+              ›
+            </button>
+          </div>
+          <div
+            id="dessert-gallery-thumbnails"
+            class="dessert-thumbnails"
+            role="group"
+            aria-label="Выбрать фотографию"
+          ></div>
+        </div>
+        <div class="dessert-dialog-info">
+          <h2 id="dessert-dialog-title"></h2>
+          <p id="dessert-dialog-description"></p>
+          <div class="dessert-dialog-price">
+            <strong id="dessert-dialog-price"></strong
+            ><span id="dessert-dialog-weight"></span>
+          </div>
+          <div class="dessert-composition">
+            <details open>
+              <summary>Состав <span aria-hidden="true">+</span></summary>
+              <p id="dessert-dialog-ingredients"></p>
+            </details>
+            <details>
+              <summary>Аллергены <span aria-hidden="true">+</span></summary>
+              <p id="dessert-dialog-allergens"></p>
+            </details>
+          </div>
+        </div>
+      </div>
+      <div class="dessert-dialog-footer">
+        <p id="dessert-dialog-feedback" role="status" aria-live="polite"></p>
+        <button type="button" class="button primary" id="dessert-dialog-add">
+          Добавить в корзину
+        </button>
+      </div>
+    </dialog>
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="cart-shell">
+        <div class="cart-heading">
+          <h2 id="cart-title">Ваша корзина</h2>
+          <button class="close-cart icon-button" aria-label="Закрыть корзину">
+            ×
+          </button>
+        </div>
+        <div class="cart-scroll">
+          <div class="cart-offers">
+            <p>Наборы со скидкой</p>
+            <p data-bundle-summary></p>
+            <small id="cart-bundle-detail"></small>
+          </div>
+          <p class="cart-capacity" id="cart-capacity"></p>
+          <div id="cart-items"></div>
+        </div>
+        <div class="cart-bottom">
+          <div class="cart-calculation" id="subtotal-row" hidden>
+            <span>Без скидки</span><span id="cart-subtotal"></span>
+          </div>
+          <div class="cart-calculation discount" id="discount-row" hidden>
+            <span>Скидка на наборы</span><span id="cart-discount"></span>
+          </div>
+          <div class="cart-total">
+            <span>Итого</span><strong id="cart-total">0 ₽</strong>
+          </div>
+          <button class="button primary" id="copy-order">
+            Скопировать заказ <span aria-hidden="true">↗</span>
+          </button>
+          <div
+            id="cart-feedback"
+            class="cart-feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <p>
+            Это вымышленный магазин. Заказ можно скопировать; оплата и отправка
+            не подключены.
+          </p>
+          <textarea
+            id="order-text"
+            aria-label="Текст заказа для копирования"
+            readonly
+            hidden
+          ></textarea>
+        </div>
+      </div>
+    </dialog>
+    <noscript
+      ><p class="noscript">
+        Для выбора вкусов и работы корзины включите JavaScript в браузере.
+      </p></noscript
+    >
+  </body>
+</html>
