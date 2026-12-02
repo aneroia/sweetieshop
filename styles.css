@@ -2514,6 +2514,19 @@ html {
 #dessert-dialog-feedback:not(:empty) {
   margin-bottom: 10px;
 }
+@media (min-width: 761px) {
+  #dessert-dialog {
+    height: min(860px, calc(100dvh - 48px));
+  }
+  .dessert-thumbnails[hidden] {
+    display: flex;
+    visibility: hidden;
+    min-height: 44px;
+  }
+  .dessert-dialog-info {
+    scrollbar-gutter: stable;
+  }
+}
 .dessert-composition {
   border-top: 1px solid var(--line);
 }
