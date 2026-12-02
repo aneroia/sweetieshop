@@ -44,12 +44,6 @@
   font-synthesis: none;
   color-scheme: light;
 }
-:root[data-palette="berry"] {
-  --accent: #85435a;
-  --accent-hover: #6c3348;
-  --accent-soft: #f2e3e8;
-  --accent-selection: #eacbd5;
-}
 * {
   box-sizing: border-box;
 }
