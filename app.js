@@ -72,14 +72,165 @@ const slots = cookies.map((p, i) => {
   slot.type = "button";
   slot.setAttribute("aria-label", `Выбрать: ${p.name}`);
   slot.innerHTML = `<span class="cookie-photo"><img class="whole" src="${p.image}" alt="${p.name}, целое печенье" width="1254" height="1254" draggable="false"><img class="bitten" src="${p.bitten}" alt="" width="1254" height="1254" draggable="false" decoding="async"></span>`;
-  slot.addEventListener("click", () => {
+  slot.addEventListener("click", (event) => {
     if (suppressClick) return;
     if (i !== selected) select(shortestStep(selected, i, cookies.length));
-    else $(".bite-toggle").click();
+    else {
+      $(".bite-toggle").click();
+      fillingHint.reveal(event);
+    }
   });
   orbit.append(slot);
   return slot;
 });
+const fillingHint = createFillingHint(slots);
+
+function createFillingHint(cookieSlots) {
+  const sticker = document.createElement("span");
+  sticker.className = "filling-hint";
+  sticker.setAttribute("aria-hidden", "true");
+  sticker.innerHTML =
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V9a2 2 0 0 1 4 0v7l2-1 6 3-2 10H12l-6-8a2 2 0 0 1 3-2l3 3"/><path d="M14 2V.8M7.5 4 6 2.5M20.5 4 22 2.5"/></svg>';
+  const idleMs = 10_000;
+  let activeSlot, timer;
+  let hidden = false,
+    hovered = false,
+    touching = false,
+    inView = false;
+  let touchTaps = 0,
+    lastActivity = performance.now(),
+    nextPulseAt = 0;
+
+  function pulse() {
+    sticker.classList.remove("pulse");
+    void sticker.offsetWidth;
+    sticker.classList.add("pulse");
+  }
+  sticker.addEventListener("animationend", () =>
+    sticker.classList.remove("pulse"),
+  );
+
+  function schedule() {
+    clearTimeout(timer);
+    if (hovered || touching || !inView || document.hidden) return;
+    const deadline = hidden ? lastActivity + idleMs : nextPulseAt;
+    timer = setTimeout(
+      () => {
+        if (hovered || touching || !inView || document.hidden) return;
+        const now = performance.now();
+        if (hidden) {
+          if (now - lastActivity < idleMs) {
+            schedule();
+            return;
+          }
+          hidden = false;
+          touchTaps = 0;
+          sticker.classList.remove("is-hidden");
+        } else if (now < nextPulseAt) {
+          schedule();
+          return;
+        }
+        pulse();
+        nextPulseAt = now + idleMs;
+        schedule();
+      },
+      Math.max(0, deadline - performance.now()),
+    );
+  }
+  function activity() {
+    lastActivity = performance.now();
+    nextPulseAt = lastActivity + idleMs;
+    sticker.classList.remove("pulse");
+    schedule();
+  }
+  function hide() {
+    hidden = true;
+    sticker.classList.add("is-hidden");
+    activity();
+  }
+  for (const slot of cookieSlots) {
+    slot.addEventListener("pointerenter", (event) => {
+      if (
+        slot !== activeSlot ||
+        event.pointerType !== "mouse" ||
+        !matchMedia("(hover: hover) and (pointer: fine)").matches
+      )
+        return;
+      hovered = true;
+      hide();
+    });
+    slot.addEventListener("pointerleave", () => {
+      if (slot !== activeSlot || !hovered) return;
+      hovered = false;
+      activity();
+    });
+    slot.addEventListener(
+      "pointerdown",
+      () => {
+        if (slot !== activeSlot) return;
+        touching = true;
+        activity();
+      },
+      { passive: true },
+    );
+    slot.addEventListener(
+      "pointermove",
+      () => {
+        if (slot === activeSlot) activity();
+      },
+      { passive: true },
+    );
+    slot.addEventListener("keydown", () => {
+      if (slot === activeSlot) activity();
+    });
+  }
+  function release() {
+    if (!touching) return;
+    touching = false;
+    activity();
+  }
+  document.addEventListener("pointerup", release, { passive: true });
+  document.addEventListener("pointercancel", release, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    clearTimeout(timer);
+    sticker.classList.remove("pulse");
+    if (!document.hidden) schedule();
+  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.find((item) => item.target === activeSlot);
+      if (!entry) return;
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      if (!inView) {
+        clearTimeout(timer);
+        sticker.classList.remove("pulse");
+      } else schedule();
+    },
+    { threshold: [0, 0.25] },
+  );
+
+  return {
+    select(slot) {
+      if (activeSlot) observer.unobserve(activeSlot);
+      activeSlot = slot;
+      slot.querySelector(".cookie-photo").append(sticker);
+      inView = false;
+      touching = false;
+      hovered =
+        matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        slot.matches(":hover");
+      clearTimeout(timer);
+      if (hovered) hide();
+      observer.observe(slot);
+    },
+    reveal(event) {
+      activity();
+      if (event.pointerType === "touch" || event.pointerType === "pen") {
+        if (!hidden && ++touchTaps >= 2) hide();
+      } else hide();
+    },
+  };
+}
 function notify(message) {
   const status = $("#status");
   status.textContent = message;
@@ -117,7 +268,14 @@ function select(step, instant = false) {
       `rotate(${-wheelAngle}deg)`;
     slot.tabIndex = i === selected ? 0 : -1;
     slot.setAttribute("aria-pressed", String(i === selected));
+    slot.setAttribute(
+      "aria-label",
+      i === selected
+        ? `${cookies[i].name}: показать начинку`
+        : `Выбрать: ${cookies[i].name}`,
+    );
   });
+  fillingHint.select(slots[selected]);
   const p = cookies[selected];
   flavorTitle.textContent = p.name;
   flavorDescription.textContent = p.description;
@@ -154,6 +312,10 @@ $$(".next").forEach((button) =>
 $(".bite-toggle").addEventListener("click", () => {
   const show = !slots[selected].classList.contains("show-bite");
   slots[selected].classList.toggle("show-bite", show);
+  slots[selected].setAttribute(
+    "aria-label",
+    `${cookies[selected].name}: ${show ? "показать целое печенье" : "показать начинку"}`,
+  );
   $(".bite-toggle").setAttribute("aria-pressed", String(show));
   $(".bite-toggle").firstChild.textContent = show
     ? "Показать целое "

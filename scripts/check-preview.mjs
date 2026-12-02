@@ -9,6 +9,7 @@ const files = [
   "assets/logo.webp",
   "assets/favicon.webp",
   "assets/shopping-basket.svg",
+  "assets/filling-hint-flower.svg",
   "assets/fonts/manrope.ttf",
   "assets/fonts/lora-regular.ttf",
   "assets/fonts/lora-italic.ttf",

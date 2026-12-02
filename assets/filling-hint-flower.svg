@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 106 106">
+  <defs>
+    <g id="petals">
+      <circle cx="50" cy="25" r="24"/>
+      <circle cx="71.65" cy="37.5" r="24"/>
+      <circle cx="71.65" cy="62.5" r="24"/>
+      <circle cx="50" cy="75" r="24"/>
+      <circle cx="28.35" cy="62.5" r="24"/>
+      <circle cx="28.35" cy="37.5" r="24"/>
+    </g>
+  </defs>
+  <use href="#petals" fill="#fff5da" stroke="#fff5da" stroke-width="6"/>
+  <use href="#petals" fill="#243d2f"/>
+</svg>
