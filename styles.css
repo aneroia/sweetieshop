@@ -25,10 +25,10 @@
   --heading: #243d2f;
   --body: #566157;
   --muted: #626b60;
-  --accent: #aa431f;
-  --accent-hover: #913819;
-  --accent-soft: #f5e6db;
-  --accent-selection: #f0d7c4;
+  --accent: #af3049;
+  --accent-hover: #91213a;
+  --accent-soft: #f6dfe5;
+  --accent-selection: #f6dfe5;
   --font-body: "Manrope", Arial, Helvetica, sans-serif;
   --font-heading: "Lora", Georgia, "Times New Roman", serif;
   --forest: #203e30;
@@ -366,6 +366,7 @@ h2 {
   background: var(--accent);
   color: #fff;
   font-weight: 600;
+  border-radius: 12px;
 }
 .hero .primary {
   min-width: 225px;
@@ -884,6 +885,7 @@ h2 {
 }
 .product-image {
   position: relative;
+  border-radius: 12px;
   aspect-ratio: 1/1.03;
   background: #f1eeea;
   overflow: hidden;
@@ -2803,6 +2805,10 @@ html {
 .hero-photographic h1 em {
   color: var(--accent);
   font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: #af304923;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.12em;
 }
 .flavor-copy h2,
 .catalog-heading h2,
