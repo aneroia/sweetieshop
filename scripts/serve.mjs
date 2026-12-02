@@ -18,6 +18,8 @@ const types = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".json": "application/json",
+  ".ttf": "font/ttf",
+  ".txt": "text/plain; charset=utf-8",
 };
 const server = http.createServer(async (req, res) => {
   try {
@@ -26,6 +28,7 @@ const server = http.createServer(async (req, res) => {
     if (
       !publicFiles.has(url) &&
       !/^\/assets\/[a-z0-9-]+\.(?:webp|png|svg)$/.test(url) &&
+      !/^\/assets\/fonts\/[a-z-]+\.(?:ttf|txt)$/.test(url) &&
       !/^\/design\/hero-options-v2\/(?:index\.html|0[1-3]-[a-z-]+\.png)?$/.test(
         url,
       ) &&

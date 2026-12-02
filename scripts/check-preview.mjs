@@ -9,6 +9,11 @@ const files = [
   "assets/logo.webp",
   "assets/favicon.webp",
   "assets/shopping-basket.svg",
+  "assets/fonts/manrope.ttf",
+  "assets/fonts/lora-regular.ttf",
+  "assets/fonts/lora-italic.ttf",
+  "assets/fonts/manrope-license.txt",
+  "assets/fonts/lora-license.txt",
   ...products.flatMap((p) =>
     [p.image, p.bitten, p.cutaway, p.galleryImage, p.galleryCutaway]
       .filter(Boolean)
