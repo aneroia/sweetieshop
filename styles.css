@@ -28,6 +28,7 @@
   --accent: #aa431f;
   --accent-hover: #913819;
   --accent-soft: #f5e6db;
+  --accent-selection: #f0d7c4;
   --font-body: "Manrope", Arial, Helvetica, sans-serif;
   --font-heading: "Lora", Georgia, "Times New Roman", serif;
   --forest: #203e30;
@@ -42,6 +43,12 @@
   background: var(--paper);
   font-synthesis: none;
   color-scheme: light;
+}
+:root[data-palette="berry"] {
+  --accent: #85435a;
+  --accent-hover: #6c3348;
+  --accent-soft: #f2e3e8;
+  --accent-selection: #eacbd5;
 }
 * {
   box-sizing: border-box;
@@ -2812,7 +2819,7 @@ html {
 }
 ::selection {
   color: var(--heading);
-  background: #f0d7c4;
+  background: var(--accent-selection);
 }
 @media (hover: hover) and (pointer: fine) {
   .product-add:hover {
