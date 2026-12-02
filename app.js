@@ -18,6 +18,8 @@ import {
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const storageKey = "sweetie-cart-v1";
+const plusIcon =
+  '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
 let state;
 try {
   state = sanitize(JSON.parse(localStorage.getItem(storageKey)));
@@ -224,7 +226,7 @@ function renderState() {
     if (!n) continue;
     const row = document.createElement("article");
     row.className = "cart-row";
-    row.innerHTML = `<img src="${p.image}" alt="" width="82" height="82"><div><h3>${p.name}</h3><div class="quantity"><button type="button" data-delta="-1" aria-label="Убрать одно: ${p.name}">−</button><span>${n}</span><button type="button" data-delta="1" aria-label="Добавить одно: ${p.name}">+</button></div><p class="row-price">${money(p.price * n)}</p></div>`;
+    row.innerHTML = `<img src="${p.image}" alt="" width="82" height="82"><div><h3>${p.name}</h3><div class="quantity"><button type="button" data-delta="-1" aria-label="Убрать одно: ${p.name}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button><span>${n}</span><button type="button" data-delta="1" aria-label="Добавить одно: ${p.name}">${plusIcon}</button></div><p class="row-price">${money(p.price * n)}</p></div>`;
     row.querySelectorAll("[data-delta]").forEach((button) =>
       button.addEventListener("click", () => {
         const focusDelta = button.dataset.delta;
@@ -316,7 +318,7 @@ function renderCatalog(filter = "all") {
     const card = document.createElement("article");
     card.className = "product-card";
     const image = `<button type="button" class="product-image ${p.category === "cookies" ? "" : "dessert-photo"} ${p.cutaway ? "has-cutaway" : ""}" aria-label="Подробнее: ${p.name}" aria-haspopup="dialog"><img class="dessert-whole" src="${p.image}" alt="${p.name}" loading="lazy" width="800" height="800">${p.cutaway ? `<img class="dessert-cutaway" src="${p.cutaway}" alt="" loading="lazy" width="800" height="800">` : ""}</button>`;
-    card.innerHTML = `${image}<h3><button type="button" class="product-title" aria-haspopup="dialog">${p.name}</button></h3><div class="product-meta"><p>${money(p.price)} <span>${p.weight} г</span></p><button class="product-add" aria-label="Добавить: ${p.name}">+</button></div>`;
+    card.innerHTML = `${image}<h3><button type="button" class="product-title" aria-haspopup="dialog">${p.name}</button></h3><div class="product-meta"><p>${money(p.price)} <span>${p.weight} г</span></p><button class="product-add" aria-label="Добавить: ${p.name}">${plusIcon}</button></div>`;
     card
       .querySelector(".product-add")
       .addEventListener("click", () => add(p.id));
@@ -382,7 +384,7 @@ function openDessert(product) {
   dessertDialog.scrollTop = 0;
   $(".dessert-dialog-info").scrollTop = 0;
   document.body.style.overflow = "hidden";
-  if (!alreadyOpen) $(".dessert-close").focus({ preventScroll: true });
+  if (!alreadyOpen) dessertDialog.focus({ preventScroll: true });
 }
 function navigateDessert(direction) {
   const index = catalogProducts.findIndex((p) => p.id === dessertProduct?.id);

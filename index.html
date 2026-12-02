@@ -185,18 +185,44 @@
               <p id="cookie-description"></p>
             </div>
             <button class="bite-toggle" type="button" aria-pressed="false">
-              Показать начинку <span aria-hidden="true">↗</span>
+              Показать начинку
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
             </button>
             <div class="cookie-price">
               <span id="cookie-price"></span><span>110 г</span>
             </div>
             <button class="button primary add-cookie">
-              Добавить в корзину <span aria-hidden="true">+</span>
+              Добавить в корзину
+              <span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M5 12h14" /></svg
+              ></span>
             </button>
             <p class="box-progress" id="box-progress"></p>
             <details class="ingredients">
               <summary>
-                Состав и аллергены <span aria-hidden="true">+</span>
+                Состав и аллергены
+                <span aria-hidden="true"
+                  ><svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14" /></svg
+                ></span>
               </summary>
               <p id="ingredients-text"></p>
               <p id="allergens-text"></p>
@@ -208,8 +234,15 @@
           </div>
         </div>
         <a class="text-link all-desserts" href="#desserts"
-          >Все наши десерты <span aria-hidden="true">↓</span></a
-        >
+          >Все наши десерты
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M12 4v16m-6-6 6 6 6-6" /></svg
+        ></a>
       </section>
       <section id="desserts" class="desserts" aria-labelledby="desserts-title">
         <div class="catalog-heading">
@@ -238,16 +271,36 @@
       /></a>
       <p>Печенье и другие десерты</p>
       <small>© sweetie, 2026 · Вымышленный магазин</small
-      ><a class="text-link" href="#">Наверх ↑</a>
+      ><a class="text-link" href="#"
+        >Наверх
+        <svg
+          class="ui-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M12 20V4m-6 6 6-6 6 6" /></svg
+      ></a>
     </footer>
     <div class="status" role="status" aria-live="polite" id="status"></div>
-    <dialog id="dessert-dialog" aria-labelledby="dessert-dialog-title">
+    <dialog
+      tabindex="-1"
+      id="dessert-dialog"
+      aria-labelledby="dessert-dialog-title"
+    >
       <button
         type="button"
         class="dessert-close icon-button"
         aria-label="Закрыть карточку десерта"
       >
-        ×
+        <svg
+          class="ui-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
       </button>
       <div class="dessert-dialog-layout">
         <div
@@ -308,11 +361,33 @@
           </div>
           <div class="dessert-composition">
             <details open>
-              <summary>Состав <span aria-hidden="true">+</span></summary>
+              <summary>
+                Состав
+                <span aria-hidden="true"
+                  ><svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14" /></svg
+                ></span>
+              </summary>
               <p id="dessert-dialog-ingredients"></p>
             </details>
             <details>
-              <summary>Аллергены <span aria-hidden="true">+</span></summary>
+              <summary>
+                Аллергены
+                <span aria-hidden="true"
+                  ><svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14" /></svg
+                ></span>
+              </summary>
               <p id="dessert-dialog-allergens"></p>
             </details>
           </div>
@@ -330,7 +405,14 @@
         <div class="cart-heading">
           <h2 id="cart-title">Ваша корзина</h2>
           <button class="close-cart icon-button" aria-label="Закрыть корзину">
-            ×
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
           </button>
         </div>
         <div class="cart-scroll">
@@ -353,7 +435,15 @@
             <span>Итого</span><strong id="cart-total">0 ₽</strong>
           </div>
           <button class="button primary" id="copy-order">
-            Скопировать заказ <span aria-hidden="true">↗</span>
+            Скопировать заказ
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
           </button>
           <div
             id="cart-feedback"
